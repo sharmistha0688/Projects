@@ -1,0 +1,19 @@
+# Caches
+__pycache__/
+*.pyc
+
+# Local environment variables and secrets
+.env
+*.env
+.env.*
+
+# Databases
+*.db
+sessions.db
+
+# Build and IDE files
+target/
+.vscode/
+.idea/
+*.class
+*.log
