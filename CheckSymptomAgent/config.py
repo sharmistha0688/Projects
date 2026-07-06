@@ -10,6 +10,14 @@ warnings.filterwarnings("ignore", category=UserWarning)
 import logging
 logging.getLogger("google_adk").setLevel(logging.ERROR)
 
+# Suppress LiteLLM warning messages and verbose prints
+try:
+    import litellm
+    litellm.suppress_warnings = True
+    litellm.set_verbose = False
+except ImportError:
+    pass
+
 # Load environment variables from .env file if it exists
 env_path = Path(__file__).resolve().parent / ".env"
 if env_path.exists():

@@ -108,6 +108,31 @@ async function sendMessage(event) {
     }
 }
 
+async function triggerInitialSymptomGreeting() {
+    showLoader();
+    try {
+        const response = await fetch('/symptom-check/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message: "Initiate symptom checking conversation" })
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        hideLoader();
+        appendMessage('agent', data.response);
+    } catch (error) {
+        console.error('Error fetching initial greeting:', error);
+        hideLoader();
+        appendErrorBubble();
+    }
+}
+
 // Ensure the chat panel scrolls to the bottom on page load (e.g. if rendering session history)
 window.addEventListener('DOMContentLoaded', () => {
     scrollToBottom();
@@ -119,5 +144,14 @@ window.addEventListener('DOMContentLoaded', () => {
             bubble.innerHTML = marked.parse(rawContent);
         }
     });
+    
+    // Check if we need to load the initial greeting
+    const bubbleCount = chatBox.querySelectorAll('.message-bubble').length;
+    if (bubbleCount === 0) {
+        setTimeout(() => {
+            triggerInitialSymptomGreeting();
+        }, 300);
+    }
+    
     scrollToBottom();
 });

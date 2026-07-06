@@ -41,29 +41,16 @@
             <div class="col-lg-8 mx-auto col-md-10">
                 <div class="card chat-container">
                     
-                    <!-- Chat Header Bar -->
-                    <div class="p-3 border-bottom d-flex align-items-center bg-white" style="border-top-left-radius: 16px; border-top-right-radius: 16px;">
-                        <span class="spinner-grow spinner-grow-sm text-success me-2" role="status" style="width: 10px; height: 10px;"></span>
-                        <div class="text-start" style="line-height: 1.1;">
-                            <span class="fw-bold text-dark d-block" style="font-size: 0.95rem;">SymptomCheckerAgent</span>
-                            <span class="text-muted small" style="font-size: 0.75rem;">Clinical triage assistant • Online</span>
-                        </div>
-                    </div>
-
                     <!-- Chat Messages List -->
                     <div class="chat-messages d-flex flex-column" id="chat-messages-box">
-                        <!-- Default Initial Welcome Message -->
-                        <div th:if="${chatHistory.isEmpty()}" class="message-bubble agent">
-                            Hi! I am <strong>SymptomCheckerAgent</strong>. I will help you assess your symptoms, check urgency, and suggest next steps.
-                            <br><br>
-                            To get started, <strong>how old are you, and what is your gender?</strong>
-                        </div>
+
 
                         <!-- Render Saved Turn History from Session -->
                         <div th:each="msg : ${chatHistory}" 
                              th:classappend="${msg[0] == 'user' ? 'user' : 'agent'}" 
-                             class="message-bubble">
-                            <span th:utext="${msg[1]}">Message Content</span>
+                             class="message-bubble"
+                             th:utext="${msg[1]}">
+                            Message Content
                         </div>
                     </div>
 
@@ -100,6 +87,6 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <!-- Custom Chat script -->
-    <script th:src="@{/js/chat.js}"></script>
+    <script th:src="@{/js/chat.js(v=1.1)}"></script>
 </body>
 </html>

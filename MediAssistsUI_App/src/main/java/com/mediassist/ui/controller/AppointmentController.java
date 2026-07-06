@@ -73,7 +73,11 @@ public class AppointmentController {
             chatHistory = new ArrayList<>();
             session.setAttribute("bookingChatHistory", chatHistory);
         }
-        chatHistory.add(new String[]{"user", appointmentRequest.getMessage()});
+        boolean isInit = "Initiate booking conversation".equals(appointmentRequest.getMessage()) ||
+                "I would like to book an appointment based on my symptom screening.".equals(appointmentRequest.getMessage());
+        if (!isInit) {
+            chatHistory.add(new String[]{"user", appointmentRequest.getMessage()});
+        }
 
         // Query agent
         AppointmentResponse response = agentClientService.sendBookAppointmentRequest(appointmentRequest);

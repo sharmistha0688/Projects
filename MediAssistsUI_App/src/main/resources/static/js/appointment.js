@@ -121,6 +121,31 @@ async function sendRequest(payload) {
     }
 }
 
+async function triggerInitialBookingGreeting() {
+    showLoader();
+    try {
+        const response = await fetch('/appointment/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message: "Initiate booking conversation" })
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        hideLoader();
+        appendMessage('agent', data.response);
+    } catch (error) {
+        console.error('Error fetching initial booking greeting:', error);
+        hideLoader();
+        appendErrorBubble();
+    }
+}
+
 // Dom lifecycle triggers
 window.addEventListener('DOMContentLoaded', () => {
     scrollToBottom();
@@ -136,10 +161,16 @@ window.addEventListener('DOMContentLoaded', () => {
     const summaryValue = symptomSummaryContext ? symptomSummaryContext.value : "";
     const bubbleCount = chatBox.querySelectorAll('.message-bubble').length;
     
-    // If we have a symptom summary, and no prior chat history exists, trigger the booking agent automatically
-    if (summaryValue && bubbleCount === 0) {
-        setTimeout(() => {
-            triggerInitialBooking(summaryValue);
-        }, 800);
+    // If no prior chat history exists, trigger the appropriate initialization
+    if (bubbleCount === 0) {
+        if (summaryValue) {
+            setTimeout(() => {
+                triggerInitialBooking(summaryValue);
+            }, 800);
+        } else {
+            setTimeout(() => {
+                triggerInitialBookingGreeting();
+            }, 300);
+        }
     }
 });

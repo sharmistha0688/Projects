@@ -1,29 +1,37 @@
-/* Google Fonts Import - Plus Jakarta Sans & Inter */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+/* Google Fonts Import - Poppins, Plus Jakarta Sans, & Inter */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
     --bg-color: #f8fafc;
-    --bg-gradient: linear-gradient(180deg, #f5f3ff 0%, #f8fafc 100%);
-    --card-bg-purple: linear-gradient(135deg, #5b21b6 0%, #3b0764 100%);
-    --card-bg-purple-hover: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+    --bg-gradient: linear-gradient(180deg, #f0f4ff 0%, #f8fafc 100%);
+    
+    /* Core Dashboard Tokens */
+    --primary: #2563EB;
+    --secondary: #4F46E5;
+    --accent: #06B6D4;
+    --text-main: #1E293B;
+    
+    /* Legacy / Chat Tokens */
+    --card-bg-purple: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    --card-bg-purple-hover: linear-gradient(135deg, #1D4ED8 0%, #4338CA 100%);
     --panel-bg-light: #ffffff;
     --panel-border: #e2e8f0;
-    --accent-purple: #7c3aed;
-    --accent-purple-glow: rgba(124, 58, 237, 0.15);
-    --accent-teal: #0f766e;
-    --accent-teal-bg: rgba(15, 118, 110, 0.1);
-    --text-primary: #0f172a;
+    --accent-purple: #2563EB;
+    --accent-purple-glow: rgba(37, 99, 235, 0.15);
+    --accent-teal: #06B6D4;
+    --accent-teal-bg: rgba(6, 182, 212, 0.1);
+    --text-primary: #1E293B;
     --text-secondary: #475569;
     --text-muted: #64748b;
-    --chat-user-bg: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
-    --chat-agent-bg: #f8f6fc;
+    --chat-user-bg: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    --chat-agent-bg: #f3f4f6;
     --chat-box-border: #f1f5f9;
 }
 
 body {
     background: var(--bg-color);
     background-image: var(--bg-gradient);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     color: var(--text-primary);
     min-height: 100vh;
     margin: 0;
@@ -49,11 +57,66 @@ h6 {
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
 }
 
-/* Navbar */
+/* Navbar Styling */
 .navbar-custom {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.navbar-brand-centered {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.navbar-brand-centered span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.95rem; /* Slightly larger text */
+    letter-spacing: -0.5px;
+    color: #0f172a;
+}
+
+.navbar-brand-centered i {
+    font-size: 1.95rem; /* Larger icon to match */
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+.navbar-left-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.navbar-right-info {
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 767px) {
+    .navbar-custom {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+    .navbar-brand-centered {
+        position: static;
+        transform: none;
+    }
 }
 
 .navbar-brand {
@@ -421,4 +484,312 @@ h6 {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 800;
     letter-spacing: -1px;
+}
+
+/* Square Action Buttons sitting next to each other */
+.square-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 240px;
+    background: var(--card-bg-purple) !important;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(91, 33, 182, 0.2);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    padding: 25px;
+    text-align: center;
+}
+
+.square-action-btn:hover {
+    transform: translateY(-5px);
+    background: var(--card-bg-purple-hover) !important;
+    box-shadow: 0 16px 35px rgba(91, 33, 182, 0.3);
+    color: #ffffff !important;
+}
+
+.square-btn-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+    opacity: 0.95;
+    transition: transform 0.3s ease;
+}
+
+.square-action-btn:hover .square-btn-icon {
+    transform: scale(1.1);
+}
+
+.square-btn-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+/* ==========================================
+   Modern AI Healthcare Dashboard Redesign
+   ========================================== */
+
+/* Fade-In Page Animations */
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.04);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+/* Card Icons */
+.card-icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+
+.icon-symptom-blue {
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563EB;
+}
+
+.icon-appointment-indigo {
+    background: rgba(79, 70, 229, 0.1);
+    color: #4F46E5;
+}
+
+.glass-card:hover .card-icon-circle {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Pill buttons with blue-indigo gradient & glow */
+.gradient-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: none;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.gradient-pill-btn:hover {
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    transform: translateY(-1px);
+}
+
+.gradient-pill-btn:active {
+    transform: translateY(1px);
+}
+
+/* Wave/Glow SVG Medical Animation */
+.svg-medical-container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.floating-svg {
+    animation: floatAnimation 6s ease-in-out infinite;
+}
+
+@keyframes floatAnimation {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* pulse-dot animation for diagnostics */
+.pulse-dot {
+    animation: diagnosticPulse 2s infinite;
+}
+
+@keyframes diagnosticPulse {
+    0% { r: 4; opacity: 1; }
+    50% { r: 10; opacity: 0.3; }
+    100% { r: 4; opacity: 0; }
+}
+
+/* Footer layout */
+.footer-custom {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--panel-border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Explore Menu Inspired Clinical Cards */
+.menu-style-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-style-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.05);
+    border-color: #cbd5e1;
+}
+
+.menu-style-top-img-wrapper {
+    background: #f8fafc;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.menu-style-top-icon {
+    font-size: 3.8rem;
+    transition: transform 0.4s ease;
+}
+
+.menu-style-card:hover .menu-style-top-icon {
+    transform: scale(1.15) rotate(4deg);
+}
+
+.menu-style-body {
+    padding: 28px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.menu-style-badge-sub {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-style: italic;
+    color: #10b981;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.menu-style-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.menu-style-price {
+    color: #ef4444; /* Bold Red/Orange status line matching the menu price look */
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.menu-style-description {
+    font-family: 'Inter', sans-serif;
+    color: #64748b;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.menu-style-btn {
+    background: #f1f5f9;
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 28px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.menu-style-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    transform: translateY(-1px);
+}
+
+/* Robust Side-by-Side Flex Layout for Explore Menu Cards */
+.menu-cards-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 40px;
+    margin-bottom: 48px;
+    flex-wrap: wrap; /* Allows wrap on extra-small mobile viewports */
+    width: 100%;
+}
+
+.menu-cards-container > div {
+    flex: 1 1 340px; /* Flex-grow, flex-shrink, and base flex-basis */
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
 }

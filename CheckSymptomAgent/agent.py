@@ -50,6 +50,8 @@ def create_symptom_agent() -> LlmAgent:
       "This assessment is for informational purposes only and is not a medical diagnosis. Please consult a qualified healthcare professional for proper evaluation and treatment."
 
     CONVERSATIONAL STRATEGY & QUESTION FLOW:
+    - Always begin the conversation with the greeting: "Hello! I am SymptomCheckerAgent, an AI healthcare assistant. How can I help you today? To begin, could you please tell me your age and gender?" (unless they already provided age and gender in their initial message).
+    - You must obtain the user's age and gender before asking any other symptom details or follow-up questions.
     - Ask ONLY one follow-up question at a time. Never ask multiple questions in a single turn.
     - Gather relevant patient information gradually, asking about:
       * Age

@@ -90,6 +90,28 @@ async def run_interactive_mode(user_id: str, session_id: str):
         print("Error: Configuration is invalid. Exiting.", file=sys.stderr)
         return
 
+    # Check if the session is new and greet the user if needed
+    try:
+        session_service = DatabaseSessionService(db_url=config.SESSION_DB_URL)
+        session = await session_service.get_session(
+            app_name="SymptomCheckerApp",
+            user_id=user_id,
+            session_id=session_id
+        )
+        if not session or not session.events:
+            print("Assistant is thinking...", end="\r", flush=True)
+            response = await run_agent_turn(
+                user_id=user_id,
+                session_id=session_id,
+                message="Initiate symptom checking conversation",
+                persistent=True
+            )
+            # Clear "thinking" and print greeting
+            print(" " * 30, end="\r", flush=True)
+            print(f"Assistant:\n{response}")
+    except Exception as e:
+        logger.warning(f"Could not retrieve session for initial greeting: {e}")
+
     while True:
         try:
             user_input = input("\nYou: ").strip()
@@ -133,8 +155,13 @@ def main():
     # If no message is provided and interactive is not set, default to interactive
     is_interactive = args.interactive or (args.message is None)
     
+    session_id = args.session_id
+    if is_interactive and session_id == "symptom-session-default":
+        import uuid
+        session_id = f"symptom-session-{uuid.uuid4().hex[:8]}"
+        
     if is_interactive:
-        asyncio.run(run_interactive_mode(user_id=args.user_id, session_id=args.session_id))
+        asyncio.run(run_interactive_mode(user_id=args.user_id, session_id=session_id))
     else:
         # Run single-turn and output JSON result
         if not config.validate_config():

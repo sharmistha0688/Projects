@@ -41,29 +41,16 @@
             <div class="col-lg-8 mx-auto col-md-10">
                 <div class="card chat-container">
                     
-                    <!-- Chat Header Bar -->
-                    <div class="p-3 border-bottom d-flex align-items-center bg-white" style="border-top-left-radius: 16px; border-top-right-radius: 16px;">
-                        <span class="spinner-grow spinner-grow-sm text-success me-2" role="status" style="width: 10px; height: 10px;"></span>
-                        <div class="text-start" style="line-height: 1.1;">
-                            <span class="fw-bold text-dark d-block" style="font-size: 0.95rem;">DoctorAppointmentAgent</span>
-                            <span class="text-muted small" style="font-size: 0.75rem;">Clinic booking coordinator • Online</span>
-                        </div>
-                    </div>
-
                     <!-- Chat Messages List -->
                     <div class="chat-messages d-flex flex-column" id="chat-messages-box">
-                        <!-- Default welcome if history empty and no symptom checker summary -->
-                        <div th:if="${chatHistory.isEmpty() && (symptomSummary == null || symptomSummary.isEmpty())}" class="message-bubble agent">
-                            Hello! I am <strong>DoctorAppointmentAgent</strong>. I will help you search for doctors, retrieve available slots, and book your appointment.
-                            <br><br>
-                            <strong>What specialty of doctor are you looking for, and in which location?</strong> (e.g. <em>Pediatrician in New York</em>)
-                        </div>
+
 
                         <!-- Render Saved Turn History from Session -->
                         <div th:each="msg : ${chatHistory}" 
                              th:classappend="${msg[0] == 'user' ? 'user' : 'agent'}" 
-                             class="message-bubble">
-                            <span th:utext="${msg[1]}">Message Content</span>
+                             class="message-bubble"
+                             th:utext="${msg[1]}">
+                            Message Content
                         </div>
                     </div>
 
@@ -103,6 +90,6 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <!-- Custom Booking Chat script -->
-    <script th:src="@{/js/appointment.js}"></script>
+    <script th:src="@{/js/appointment.js(v=1.1)}"></script>
 </body>
 </html>

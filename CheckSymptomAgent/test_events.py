@@ -21,13 +21,16 @@ async def test():
         response_text = ""
         # generate_content_async expects (invocation_context, llm_request)
         # We can pass None for invocation_context in this direct test
-        async for chunk in model.generate_content_async(None, req):
-            if chunk.text:
-                response_text += chunk.text
+        async for chunk in model.generate_content_async(req):
+            if chunk.content and chunk.content.parts:
+                for part in chunk.content.parts:
+                    if part.text:
+                        response_text += part.text
         print("Success!")
         print("Response:", response_text)
     except Exception as e:
-        print("Error:", e)
+        import traceback
+        traceback.print_exc()
 
 if __name__ == "__main__":
     asyncio.run(test())

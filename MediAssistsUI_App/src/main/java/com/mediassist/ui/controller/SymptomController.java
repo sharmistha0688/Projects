@@ -69,7 +69,10 @@ public class SymptomController {
             chatHistory = new ArrayList<>();
             session.setAttribute("symptomChatHistory", chatHistory);
         }
-        chatHistory.add(new String[]{"user", chatRequest.getMessage()});
+        boolean isInit = "Initiate symptom checking conversation".equals(chatRequest.getMessage());
+        if (!isInit) {
+            chatHistory.add(new String[]{"user", chatRequest.getMessage()});
+        }
 
         // Query agent
         ChatResponse response = agentClientService.sendSymptomCheckRequest(chatRequest);
